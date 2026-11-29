@@ -80,6 +80,7 @@ export type RecipeCards = {
 				flag: string;
 		  }
 		| undefined;
+	showShoppingListButton?: boolean;
 };
 
 export type NavBarProps = {
@@ -102,4 +103,50 @@ export type checkBoxFilterProps = {
 	checkBoxAllergens: (valAllergen: string) => void;
 	selectedAllergens: string[];
 	resetAllergens: () => void;
+};
+
+export type ShoppingIngredientRef = {
+	idMeal: string;
+	ingredientIndex: number;
+};
+
+export type ShoppingIngredient = {
+	name: string;
+	quantity: number | null;
+	unit: string | null;
+	checked: boolean;
+	sources: ShoppingIngredientRef[];
+};
+
+export type ShoppingRecipe = {
+	idMeal: string;
+	servings: number;
+	checkedIngredients: number[];
+};
+
+export type RecipesContextType = {
+	recipes: Recipe[];
+	loading: boolean;
+	error: string | null;
+	favorites: string[];
+	toggleFavorite: (idMeal: string) => void;
+	isFavorite: (idMeal: string) => boolean;
+	recipeServings: Record<string, number>;
+	getRecipeServings: (idMeal: string) => number;
+	setRecipeServings: (idMeal: string, servings: number) => void;
+	shoppingList: ShoppingRecipe[];
+	completedRecipes: string[];
+	completedRecipeServings: Record<string, number>;
+	addToShoppingList: (idMeal: string, servings: number) => boolean;
+	removeFromShoppingList: (idMeal: string) => void;
+	removeCompletedRecipe: (idMeal: string) => void;
+	toggleShoppingIngredientGroup: (
+		ingredients: ShoppingIngredientRef[],
+	) => boolean;
+	isShoppingIngredientGroupChecked: (
+		ingredients: ShoppingIngredientRef[],
+	) => boolean;
+	hasCheckedShoppingIngredients: () => boolean;
+	isInShoppingList: (idMeal: string) => boolean;
+	isCompleted: (idMeal: string) => boolean;
 };

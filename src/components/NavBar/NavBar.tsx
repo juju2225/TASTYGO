@@ -5,7 +5,7 @@ import type { NavBarProps } from "../../types/types";
 import { useRecipes } from "../../contexts/RecipesContext";
 
 function NavBar({ recipeUser }: NavBarProps) {
-	const { favorites } = useRecipes();
+	const { favorites, shoppingList } = useRecipes();
 
 	return (
 		<nav>
@@ -61,8 +61,19 @@ function NavBar({ recipeUser }: NavBarProps) {
 					</li>
 
 					<li>
-						<Link to={"/my-list"} className="btn btn-primary">
+						<Link to={"/my-list"} className="btn btn-primary position-relative">
 							My List
+							{shoppingList.length > 0 && (
+								<span
+									className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+									style={{
+										backgroundColor: "#523249",
+										color: "#ffeedd",
+									}}
+								>
+									{shoppingList.length}
+								</span>
+							)}
 						</Link>
 					</li>
 				</ul>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { getRecipeId } from "../../services/recipeService";
 import type { Recipe } from "../../types/types";
 import countries from "../../data/countries";
@@ -12,18 +12,54 @@ type ValidRecipeItemKey = Extract<RecipeItemKey, keyof Recipe>;
 
 function RecipeDetails() {
 	const { idMeal } = useParams();
+	const navigate = useNavigate();
+	const location = useLocation();
+
+	const navigationState = location.state as {
+		from?: string;
+		servings?: number;
+	} | null;
+
+	const returnPath =
+		navigationState?.from === "/favorites" ? "/favorites" : "/all-recipes";
+
+	const returnLabel =
+		returnPath === "/favorites" ? "My favorites" : "All recipes";
+
 	const [idRecipe, setIdRecipe] = useState<Recipe | null>(null);
 	const [servings, setServings] = useState(4);
 
-	const { toggleFavorite, isFavorite } = useRecipes();
+	const { toggleFavorite, isFavorite, recipeServings, setRecipeServings } =
+		useRecipes();
+
+	const savedServings = idMeal ? recipeServings[idMeal] : undefined;
+
+	const initialServings = navigationState?.servings ?? savedServings ?? 4;
 
 	useEffect(() => {
-		if (idMeal) {
-			getRecipeId(idMeal).then((data) => {
-				setIdRecipe(data[0] ?? null);
+		if (!idMeal) return;
+
+		let active = true;
+
+		setIdRecipe(null);
+		setServings(initialServings);
+
+		getRecipeId(idMeal)
+			.then((data) => {
+				if (active) {
+					setIdRecipe(data[0] ?? null);
+				}
+			})
+			.catch(() => {
+				if (active) {
+					setIdRecipe(null);
+				}
 			});
-		}
-	}, [idMeal]);
+
+		return () => {
+			active = false;
+		};
+	}, [idMeal, initialServings]);
 
 	const favorite = idRecipe ? isFavorite(idRecipe.idMeal) : false;
 
@@ -50,104 +86,126 @@ function RecipeDetails() {
 		}
 	}
 
+	const updateServings = (newServings: number) => {
+		if (!idRecipe) return;
+
+		const validServings = Math.max(2, newServings);
+
+		setServings(validServings);
+		setRecipeServings(idRecipe.idMeal, validServings);
+	};
+
 	return (
 		<main className="recipe-details">
 			<div className="top-details">
-				<div className="country-details">
-					<span aria-hidden="true">{flagDetail?.flag}</span>
-					{flagDetail?.country && <p>{flagDetail.country}</p>}
-				</div>
-
-				<button
-					type="button"
-					aria-label={
-						favorite
-							? `Remove ${idRecipe?.strMeal ?? "recipe"} from favorites`
-							: `Add ${idRecipe?.strMeal ?? "recipe"} to favorites`
-					}
-					aria-pressed={favorite}
-					className="favorite-button"
-					disabled={!idRecipe}
-					onClick={() => {
-						if (idRecipe) {
-							toggleFavorite(idRecipe.idMeal);
-						}
-					}}
-				>
-					<i
-						className={`bi ${favorite ? "bi-heart-fill" : "bi-heart"}`}
-						aria-hidden="true"
-					/>
-					{favorite ? "Favorited" : "Favorite"}
-				</button>
-
-				<button type="button" onClick={() => window.print()}>
-					<i className="bi bi-printer" aria-hidden="true"></i>
-					Print
-				</button>
-			</div>
-
-			<section className="meal-details">
-				<div>
-					<h1>{idRecipe?.strMeal ?? "Loading..."}</h1>
-
-					<h2>{`Ingredients for ${servings} people`}</h2>
-
-					<div className="servings-buttons">
-						<button
-							type="button"
-							className="btn btn-outline-secondary"
-							aria-label="Decrease servings"
-							disabled={servings <= 1}
-							onClick={() => setServings((current) => current - 1)}
-						>
-							<i className="bi bi-dash-lg" aria-hidden="true"></i>
-						</button>
-
-						<button
-							type="button"
-							className="btn btn-outline-secondary"
-							aria-label="Increase servings"
-							onClick={() => setServings((current) => current + 1)}
-						>
-							<i className="bi bi-plus-lg" aria-hidden="true"></i>
-						</button>
+				<div className="top-details-inner">
+					<div className="country-details">
+						<span aria-hidden="true">{flagDetail?.flag}</span>
+						{flagDetail?.country && <p>{flagDetail.country}</p>}
 					</div>
 
-					<ul className="ingredients-list">
-						{ingredients.map((ingredient) => {
-							let quantity: number | string =
-								(parseFloat(ingredient.measure) / 4) * servings;
-							let unit: string = ingredient.measure.match(/\D+$/)?.[0] ?? "";
-
-							if (Number.isNaN(quantity)) {
-								quantity = ingredient.measure;
-								unit = "";
+					<button
+						type="button"
+						aria-label={
+							favorite
+								? `Remove ${idRecipe?.strMeal ?? "recipe"} from favorites`
+								: `Add ${idRecipe?.strMeal ?? "recipe"} to favorites`
+						}
+						aria-pressed={favorite}
+						className="favorite-button"
+						disabled={!idRecipe}
+						onClick={() => {
+							if (idRecipe) {
+								toggleFavorite(idRecipe.idMeal);
 							}
+						}}
+					>
+						<i
+							className={`bi ${favorite ? "bi-heart-fill" : "bi-heart"}`}
+							aria-hidden="true"
+						/>
+						{favorite ? "Favorited" : "Favorite"}
+					</button>
 
-							return (
-								<li key={ingredient.ingredient}>
-									{`${ingredient.ingredient} : ${quantity}${unit}`}
-								</li>
-							);
-						})}
-					</ul>
+					<button type="button" onClick={() => window.print()}>
+						<i className="bi bi-printer" aria-hidden="true" />
+						Print
+					</button>
+
+					<button
+						type="button"
+						className="back-to-recipes-button"
+						aria-label={`Back to ${returnLabel}`}
+						onClick={() => navigate(returnPath)}
+					>
+						<i className="bi bi-box-arrow-right" aria-hidden="true" />
+					</button>
 				</div>
+			</div>
 
-				<img
-					src={idRecipe?.strMealThumb}
-					alt={idRecipe?.strMeal ? `Prepared ${idRecipe.strMeal}` : ""}
-				/>
-			</section>
+			<div className="recipe-details-content">
+				<section className="meal-details">
+					<div>
+						<h1>{idRecipe?.strMeal ?? "Loading..."}</h1>
 
-			<section className="recipe-instructions">
-				<h2>Preparation</h2>
-				<p>{idRecipe?.strInstructions}</p>
-			</section>
+						<h2>{`Ingredients for ${servings} people`}</h2>
 
-			<Link to="/all-recipes" className="btn btn-primary">
-				All recipes
-			</Link>
+						<div className="servings-buttons">
+							<button
+								type="button"
+								className="btn btn-outline-secondary"
+								aria-label="Decrease servings"
+								disabled={servings <= 2}
+								onClick={() => updateServings(servings - 1)}
+							>
+								<i className="bi bi-dash-lg" aria-hidden="true" />
+							</button>
+
+							<button
+								type="button"
+								className="btn btn-outline-secondary"
+								aria-label="Increase servings"
+								onClick={() => updateServings(servings + 1)}
+							>
+								<i className="bi bi-plus-lg" aria-hidden="true" />
+							</button>
+						</div>
+
+						<ul className="ingredients-list">
+							{ingredients.map((ingredient) => {
+								let quantity: number | string =
+									(parseFloat(ingredient.measure) / 4) * servings;
+								let unit: string = ingredient.measure.match(/\\D+$/)?.[0] ?? "";
+
+								if (Number.isNaN(quantity)) {
+									quantity = ingredient.measure;
+									unit = "";
+								}
+
+								return (
+									<li key={ingredient.ingredient}>
+										{`${ingredient.ingredient} : ${quantity}${unit}`}
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+
+					<img
+						src={idRecipe?.strMealThumb}
+						alt={idRecipe?.strMeal ? `Prepared ${idRecipe.strMeal}` : ""}
+					/>
+				</section>
+
+				<section className="recipe-instructions">
+					<h2>Preparation</h2>
+					<p>{idRecipe?.strInstructions}</p>
+				</section>
+
+				<Link to={returnPath} className="btn btn-primary">
+					{returnLabel}
+				</Link>
+			</div>
 		</main>
 	);
 }

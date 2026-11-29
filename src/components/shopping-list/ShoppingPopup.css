@@ -1,0 +1,76 @@
+.shopping-popup {
+	position: fixed;
+	inset: 0;
+	width: calc(100% - 2rem);
+	max-width: 400px;
+	max-height: calc(100% - 2rem);
+	margin: auto;
+	padding: 1.5rem;
+	border: 2px solid #523249;
+	border-radius: 16px;
+	background-color: #ffeedd;
+	color: #523249;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+	z-index: 3000;
+}
+
+.shopping-popup::backdrop {
+	background-color: rgba(0, 0, 0, 0.6);
+}
+
+.shopping-popup h2 {
+	margin-bottom: 1rem;
+	text-align: center;
+	font-size: 1.4rem;
+}
+
+.shopping-popup p {
+	text-align: center;
+}
+
+.shopping-popup-close {
+	display: block;
+	margin-left: auto;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: #523249;
+	cursor: pointer;
+}
+
+.shopping-popup-close .bi {
+	font-size: 1.2rem;
+}
+
+.shopping-popup-actions {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 1.5rem;
+}
+
+.shopping-popup-actions button {
+	padding: 0.5rem 1rem;
+	border: none;
+	border-radius: 8px;
+	background-color: #607441;
+	color: #ffeedd;
+	cursor: pointer;
+}
+
+.shopping-popup-actions button:first-child {
+	background-color: #b83d2b;
+}
+
+.shopping-popup-actions button:last-child {
+	background-color: #607441;
+}
+
+.shopping-popup-actions button:hover {
+	opacity: 0.8;
+}
+
+.shopping-popup button:focus-visible {
+	outline: 2px solid #523249;
+	outline-offset: 3px;
+}

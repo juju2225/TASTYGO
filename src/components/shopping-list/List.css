@@ -1,0 +1,323 @@
+.shopping-list-page {
+	flex: 1;
+	width: 100%;
+	margin: 2rem 0 3rem;
+	padding: 0 1rem;
+	box-sizing: border-box;
+}
+
+.shopping-list-title {
+	width: 100%;
+	margin: 2rem auto 2.5rem;
+	padding: 0 1rem 0.25rem;
+	border-bottom: 1px solid #523249;
+	text-align: center;
+	color: #523249;
+	font-family: "Poppins", sans-serif;
+	font-size: clamp(2rem, 4vw, 3.5rem);
+	font-weight: 800;
+	line-height: 1.2;
+	letter-spacing: 0.03em;
+	text-shadow: 2px 3px 5px rgba(82, 50, 73, 0.25);
+	box-sizing: border-box;
+}
+
+.shopping-list-section {
+	width: 100%;
+	margin-bottom: 3rem;
+	padding: 0.5rem;
+}
+
+.shopping-list-section-title {
+	margin: 2rem auto;
+	color: #523249;
+	font-size: 1.7rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+.shopping-list-recipe-grid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 250px));
+	justify-content: center;
+	gap: 20px;
+	width: 100%;
+	margin: 0 auto;
+	box-sizing: border-box;
+}
+
+.shopping-list-recipe-card {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	height: 410px;
+	overflow: hidden;
+	background-color: #607441;
+	border: 2px solid transparent;
+	border-radius: 16px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+	transition:
+		border-color 0.25s ease,
+		box-shadow 0.25s ease,
+		transform 0.25s ease,
+		opacity 0.25s ease;
+	user-select: none;
+	container-type: inline-size;
+	box-sizing: border-box;
+}
+
+.shopping-list-recipe-card:hover {
+	border-color: #523249;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.shopping-list-recipe-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+	user-select: none;
+}
+
+.shopping-list-recipe-content {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 1.25rem 1rem;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+	box-sizing: border-box;
+}
+
+.shopping-list-recipe-content h2 {
+	width: 100%;
+	margin: 0;
+	color: #ffeedd;
+	font-size: clamp(0.75rem, 6.25cqw, 1.3rem);
+	font-weight: 700;
+	text-align: center;
+	text-shadow:
+		2px 2px 2px #523249,
+		-2px -2px 2px #523249,
+		2px -2px 2px #523249,
+		-2px 2px 2px #523249,
+		0 4px 8px rgba(82, 50, 73, 0.9);
+}
+
+.shopping-list-recipe-content p {
+	margin: 0;
+	color: #ffeedd;
+	font-size: 0.9rem;
+	font-weight: 500;
+	text-align: center;
+	text-shadow:
+		2px 2px 2px #523249,
+		-2px -2px 2px #523249,
+		2px -2px 2px #523249,
+		-2px 2px 2px #523249;
+}
+
+.shopping-list-remove-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.8rem;
+	aspect-ratio: 1;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	color: #ffeedd;
+	border: none;
+	border-radius: 50%;
+	font-size: 1.4rem;
+	cursor: pointer;
+	transition:
+		color 0.2s ease,
+		transform 0.2s ease;
+}
+
+.shopping-list-remove-button i {
+	font-size: 2rem;
+	font-weight: 900;
+	color: #ffeedd;
+	filter: drop-shadow(0 0.15rem 0.2rem rgb(82 50 73 / 30%));
+}
+
+.shopping-list-remove-button:hover {
+	transform: scale(1.12);
+}
+
+.shopping-list-remove-button:active {
+	transform: scale(0.95);
+}
+
+.shopping-list-remove-button:focus-visible {
+	outline: 0.15rem solid #ffeedd;
+	outline-offset: 0.2rem;
+}
+
+.shopping-list-ingredient-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 0.75rem;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+.shopping-list-ingredient {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.9rem 1rem;
+	background-color: #fff7ed;
+	border: 1px solid #523249;
+	border-radius: 8px;
+	color: #523249;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.shopping-list-ingredient.is-checked span {
+	text-decoration: line-through;
+	opacity: 0.6;
+}
+
+.shopping-list-ingredient input {
+	width: 1.2rem;
+	height: 1.2rem;
+	accent-color: #607441;
+	cursor: pointer;
+}
+
+.shopping-list-empty {
+	margin: 3rem auto;
+	color: #523249;
+	font-size: 1.2rem;
+	text-align: center;
+}
+
+.shopping-list-back-button {
+	display: block;
+	margin: 3rem auto 0;
+	padding: 0.75rem 1.5rem;
+	background-color: #b83d2b;
+	color: #ffeedd;
+	border: 1px solid #b83d2b;
+	border-radius: 8px;
+	font-family: "Poppins", sans-serif;
+	font-weight: 600;
+	cursor: pointer;
+	transition:
+		background-color 0.2s ease,
+		transform 0.2s ease,
+		opacity 0.2s ease;
+}
+
+.shopping-list-back-button:hover {
+	background-color: #b83d2b;
+	border-color: #b83d2b;
+	opacity: 0.8;
+	transform: translateY(-2px);
+}
+
+.shopping-list-back-button:active {
+	transform: translateY(0);
+}
+
+.shopping-list-back-button:focus-visible {
+	outline: 0.15rem solid #523249;
+	outline-offset: 0.2rem;
+}
+
+/* Responsive layout */
+@media (max-width: 1440px) {
+	.shopping-list-recipe-grid {
+		grid-template-columns: repeat(4, minmax(0, 250px));
+		gap: 20px;
+	}
+
+	.shopping-list-recipe-card {
+		height: 380px;
+	}
+}
+
+@media (max-width: 1200px) {
+	.shopping-list-recipe-grid {
+		grid-template-columns: repeat(3, minmax(0, 250px));
+		gap: 18px;
+	}
+}
+
+@media (max-width: 1024px) {
+	.shopping-list-page {
+		padding: 0 0.75rem;
+	}
+
+	.shopping-list-recipe-grid {
+		grid-template-columns: repeat(3, minmax(0, 250px));
+		gap: 16px;
+	}
+
+	.shopping-list-recipe-card {
+		height: 350px;
+	}
+}
+
+@media (max-width: 768px) {
+	.shopping-list-recipe-card {
+		height: 340px;
+	}
+
+	.shopping-list-recipe-content {
+		padding: 1rem 0.75rem;
+	}
+}
+
+@media (max-width: 580px) {
+	.shopping-list-page {
+		padding: 0 1.5rem;
+	}
+
+	.shopping-list-recipe-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.shopping-list-recipe-card {
+		height: 280px;
+	}
+}
+
+@media (max-width: 380px) {
+	.shopping-list-page {
+		padding: 0 0.375rem;
+	}
+
+	.shopping-list-recipe-grid {
+		gap: 8px;
+	}
+
+	.shopping-list-recipe-card {
+		height: 250px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.shopping-list-recipe-card,
+	.shopping-list-remove-button,
+	.shopping-list-back-button {
+		transition: none;
+	}
+
+	.shopping-list-recipe-card:hover,
+	.shopping-list-remove-button:hover,
+	.shopping-list-back-button:hover {
+		transform: none;
+	}
+}

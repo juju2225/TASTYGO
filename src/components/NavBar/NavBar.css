@@ -91,6 +91,25 @@ nav .btn-primary:active:focus {
 	box-shadow: 0 6px 12px rgba(82, 50, 73, 0.4);
 }
 
+/* Navbar counters */
+nav .navbar-counter {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.5rem;
+	height: 1.5rem;
+	padding: 0.25rem;
+	background-color: #523249;
+	color: #ffeedd;
+	border: 2px solid #ffeedd;
+	border-radius: 50%;
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1;
+	box-sizing: border-box;
+	z-index: 2;
+}
+
 @media (min-width: 769px) and (max-width: 1200px) {
 	nav {
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);

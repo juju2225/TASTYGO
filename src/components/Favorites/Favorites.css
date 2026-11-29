@@ -24,6 +24,19 @@
 	box-sizing: border-box;
 }
 
+.favorites-section {
+	width: 100%;
+	margin-bottom: 3rem;
+}
+
+.favorites-section-title {
+	margin: 2rem auto;
+	color: #523249;
+	font-size: 1.7rem;
+	font-weight: 700;
+	text-align: center;
+}
+
 .favorites-grid {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 250px));
@@ -47,15 +60,132 @@
 }
 
 p.favorites-message {
-	flex: 1;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	color: #523249;
-	font-size: 2rem;
+	font-size: 1.2rem;
 	text-align: center;
-	margin: 0;
+	margin: 2rem 0;
 }
+
+/* Ready to cook cards */
+
+.ready-to-cook-card {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	height: 410px;
+	overflow: hidden;
+	background-color: #607441;
+	border: 2px solid transparent;
+	border-radius: 16px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+	transition:
+		border-color 0.25s ease,
+		box-shadow 0.25s ease,
+		transform 0.25s ease,
+		opacity 0.25s ease;
+	user-select: none;
+	container-type: inline-size;
+	box-sizing: border-box;
+}
+
+.ready-to-cook-card:hover {
+	border-color: #523249;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ready-to-cook-image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+	user-select: none;
+}
+
+.ready-to-cook-content {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	width: 100%;
+	padding: 1.25rem 1rem;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+	box-sizing: border-box;
+}
+
+.ready-to-cook-content h3 {
+	width: 100%;
+	margin: 0;
+	color: #ffeedd;
+	font-size: clamp(0.75rem, 6.25cqw, 1.3rem);
+	font-weight: 700;
+	text-align: center;
+	text-shadow:
+		2px 2px 2px #523249,
+		-2px -2px 2px #523249,
+		2px -2px 2px #523249,
+		-2px 2px 2px #523249,
+		0 4px 8px rgba(82, 50, 73, 0.9);
+}
+
+.ready-to-cook-content p {
+	margin: 0;
+	color: #ffeedd;
+	font-size: 0.9rem;
+	font-weight: 500;
+	text-align: center;
+	text-shadow:
+		2px 2px 2px #523249,
+		-2px -2px 2px #523249,
+		2px -2px 2px #523249,
+		-2px 2px 2px #523249;
+}
+
+.ready-to-cook-remove-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.8rem;
+	aspect-ratio: 1;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	color: #ffeedd;
+	border: none;
+	border-radius: 50%;
+	font-size: 1.4rem;
+	cursor: pointer;
+	transition:
+		color 0.2s ease,
+		transform 0.2s ease;
+}
+
+.ready-to-cook-remove-button i {
+	font-size: 2rem;
+	font-weight: 900;
+	color: #ffeedd;
+	filter: drop-shadow(0 0.15rem 0.2rem rgb(82 50 73 / 30%));
+}
+
+.ready-to-cook-remove-button:hover {
+	transform: scale(1.12);
+}
+
+.ready-to-cook-remove-button:active {
+	transform: scale(0.95);
+}
+
+.ready-to-cook-remove-button:focus-visible {
+	outline: 0.15rem solid #ffeedd;
+	outline-offset: 0.2rem;
+}
+
 .featured-all-button {
 	margin-top: 4rem;
 }
@@ -64,6 +194,10 @@ p.favorites-message {
 	.favorites-grid {
 		grid-template-columns: repeat(4, minmax(0, 250px));
 		gap: 20px;
+	}
+
+	.ready-to-cook-card {
+		height: 380px;
 	}
 }
 
@@ -83,6 +217,10 @@ p.favorites-message {
 		grid-template-columns: repeat(3, minmax(0, 250px));
 		gap: 16px;
 	}
+
+	.ready-to-cook-card {
+		height: 350px;
+	}
 }
 
 @media (max-width: 768px) {
@@ -93,6 +231,14 @@ p.favorites-message {
 	.favorites-grid {
 		grid-template-columns: repeat(2, minmax(0, 250px));
 		gap: 16px;
+	}
+
+	.ready-to-cook-card {
+		height: 340px;
+	}
+
+	.ready-to-cook-content {
+		padding: 1rem 0.75rem;
 	}
 }
 
@@ -105,6 +251,10 @@ p.favorites-message {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 12px;
 	}
+
+	.ready-to-cook-card {
+		height: 280px;
+	}
 }
 
 @media (max-width: 380px) {
@@ -115,5 +265,21 @@ p.favorites-message {
 	.favorites-grid {
 		gap: 8px;
 		padding: 0.6rem;
+	}
+
+	.ready-to-cook-card {
+		height: 250px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ready-to-cook-card,
+	.ready-to-cook-remove-button {
+		transition: none;
+	}
+
+	.ready-to-cook-card:hover,
+	.ready-to-cook-remove-button:hover {
+		transform: none;
 	}
 }

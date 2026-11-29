@@ -1,21 +1,33 @@
 .recipe-details {
 	box-sizing: border-box;
-	width: min(95%, 90rem);
-	margin: clamp(1rem, 3vw, 2rem) auto;
-	padding: clamp(1rem, 2.5vw, 2rem);
+	width: 100%;
+	margin: clamp(1rem, 3vw, 2rem) 0;
+	padding: 0;
 	background-color: #fff0df;
 	color: #523249;
 	font-family: "Poppins", sans-serif;
 }
 
 .recipe-details .top-details {
+	width: 100%;
+	margin-bottom: clamp(1.5rem, 3vw, 2rem);
+	border-bottom: 0.08rem solid rgb(82 50 73 / 30%);
+}
+
+.recipe-details .top-details-inner {
+	box-sizing: border-box;
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
-	gap: clamp(0.75rem, 2vw, 1.5rem);
-	margin-bottom: clamp(1.5rem, 3vw, 2rem);
-	padding-bottom: clamp(1rem, 2vw, 1.5rem);
-	border-bottom: 0.08rem solid rgb(82 50 73 / 30%);
+	padding-left: 1rem;
+	padding-right: 1rem;
+}
+
+.recipe-details-content {
+	box-sizing: border-box;
+	width: min(95%, 90rem);
+	margin: 0 auto;
+	padding: clamp(1rem, 2.5vw, 2rem);
 }
 
 .recipe-details .country-details {
@@ -55,6 +67,14 @@
 .recipe-details .top-details button i {
 	margin-right: 0.3em;
 	font-size: 1.2em;
+}
+
+.recipe-details .top-details .back-to-recipes-button {
+	margin-left: auto;
+}
+
+.recipe-details .top-details .back-to-recipes-button i {
+	margin-right: 0;
 }
 
 .recipe-details .top-details button:hover {
@@ -191,7 +211,7 @@
 	border-radius: 0.6rem;
 }
 
-.recipe-details > section.recipe-instructions {
+.recipe-details-content > section.recipe-instructions {
 	display: flex;
 	flex-direction: column;
 	align-items: stretch;
@@ -212,13 +232,12 @@
 
 .recipe-details .recipe-instructions p {
 	margin: 0;
-	font-size: clamp(1.1rem, 2.5vw, 1.8rem);
-	line-height: 1.5;
+	font-size: 1.4vw;
 	white-space: pre-line;
 	overflow-wrap: anywhere;
 }
 
-.recipe-details > a.btn-primary {
+.recipe-details-content > a.btn-primary {
 	display: block;
 	width: fit-content;
 	max-width: 100%;
@@ -242,23 +261,22 @@
 		transform 0.2s ease;
 }
 
-.recipe-details > a.btn-primary:hover {
-	background-color: #523249;
-	border-color: #523249;
+.recipe-details-content > a.btn-primary:hover {
 	color: #ffeedd;
-	box-shadow: 0 6px 12px rgb(82 50 73 / 40%);
+	opacity: 0.8;
 	transform: translateY(-2px);
+	box-shadow: 0 6px 12px rgba(82, 50, 73, 0.4);
 }
 
-.recipe-details > a.btn-primary:active,
-.recipe-details > a.btn-primary:focus-visible {
+.recipe-details-content > a.btn-primary:active,
+.recipe-details-content > a.btn-primary:focus-visible {
 	background-color: #523249;
 	border-color: #523249;
 	color: #ffeedd;
 	box-shadow: 0 4px 8px rgb(82 50 73 / 30%);
 }
 
-.recipe-details > a.btn-primary:focus-visible {
+.recipe-details-content > a.btn-primary:focus-visible {
 	outline: 0.15rem solid #523249;
 	outline-offset: 0.2rem;
 }
@@ -338,21 +356,16 @@
 }
 
 @media (max-width: 768px) {
-	.recipe-details {
+	.recipe-details-content {
 		width: 95%;
-		margin: 1rem auto;
 		padding: 1rem;
 	}
 
-	.recipe-details .top-details {
-		display: flex;
-		flex-direction: row;
+	.recipe-details .top-details-inner {
 		flex-wrap: nowrap;
 		justify-content: center;
-		align-items: center;
 		gap: 0.75rem;
-		margin-bottom: 1.5rem;
-		padding: 1rem 0.25rem;
+		padding: 1rem 1rem;
 	}
 
 	.recipe-details .country-details {
@@ -366,14 +379,14 @@
 	}
 
 	.recipe-details .country-details p {
-		font-size: 0.9rem;
+		font-size: 1.2rem;
 	}
 
 	.recipe-details .top-details button {
 		flex: 0 0 auto;
 		white-space: nowrap;
 		padding: 0.4rem;
-		font-size: 0.85rem;
+		font-size: 1.2rem;
 	}
 
 	.recipe-details .top-details button i {
@@ -452,7 +465,7 @@
 		text-align: left;
 	}
 
-	.recipe-details > section.recipe-instructions {
+	.recipe-details-content > section.recipe-instructions {
 		min-height: 6rem;
 		margin: 0 0 2rem;
 		padding: 1rem;
@@ -464,10 +477,9 @@
 
 	.recipe-details .recipe-instructions p {
 		font-size: 1.1rem;
-		line-height: 1.5;
 	}
 
-	.recipe-details > a.btn-primary {
+	.recipe-details-content > a.btn-primary {
 		display: block;
 		width: fit-content;
 		margin: 0 auto 1.5rem;
@@ -477,22 +489,15 @@
 }
 
 @media (max-width: 440px) {
-	.recipe-details {
-		box-sizing: border-box;
+	.recipe-details-content {
 		width: 100%;
-		margin: 0 auto;
 		padding: clamp(0.65rem, 3vw, 0.85rem);
 	}
 
-	.recipe-details .top-details {
-		display: flex;
-		flex-direction: row;
+	.recipe-details .top-details-inner {
 		flex-wrap: nowrap;
-		justify-content: space-between;
-		align-items: center;
-		gap: clamp(0.15rem, 1vw, 0.4rem);
-		margin-bottom: 1rem;
-		padding: 0.75rem 0;
+		gap: 0.8rem;
+		padding: 0.75rem clamp(0.65rem, 3vw, 0.85rem);
 	}
 
 	.recipe-details .country-details {
@@ -506,15 +511,12 @@
 	}
 
 	.recipe-details .country-details p {
-		font-size: clamp(0.7rem, 2.5vw, 0.9rem);
-		overflow-wrap: anywhere;
+		font-size: 1rem;
 	}
 
 	.recipe-details .top-details button {
 		flex: 0 1 auto;
-		min-width: 0;
-		padding: 0.35rem clamp(0.15rem, 1vw, 0.4rem);
-		font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+		font-size: 1rem;
 		white-space: nowrap;
 	}
 
@@ -596,7 +598,7 @@
 		text-align: left;
 	}
 
-	.recipe-details > section.recipe-instructions {
+	.recipe-details-content > section.recipe-instructions {
 		min-height: auto;
 		margin: 0 0 1.5rem;
 		padding: clamp(0.8rem, 4vw, 1.25rem);
@@ -608,13 +610,10 @@
 	}
 
 	.recipe-details .recipe-instructions p {
-		font-size: clamp(0.95rem, 3.5vw, 1.1rem);
-		line-height: 1.5;
-		white-space: pre-line;
-		overflow-wrap: anywhere;
+		font-size: 0.95rem;
 	}
 
-	.recipe-details > a.btn-primary {
+	.recipe-details-content > a.btn-primary {
 		display: block;
 		width: fit-content;
 		max-width: 100%;
@@ -626,13 +625,9 @@
 }
 
 @media (max-width: 375px) {
-	.recipe-details .top-details {
-		gap: 0.1rem;
-	}
-
 	.recipe-details .top-details button {
 		padding: 0.3rem 0.1rem;
-		font-size: 0.68rem;
+		font-size: 0.8rem;
 	}
 
 	.recipe-details .country-details > span {
@@ -640,7 +635,7 @@
 	}
 
 	.recipe-details .country-details p {
-		font-size: 0.68rem;
+		font-size: 0.8rem;
 	}
 
 	.recipe-details .meal-details > img {

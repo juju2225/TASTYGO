@@ -15,6 +15,7 @@ import Footer from "./components/footer/Footer";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import Favorites from "./components/Favorites/Favorites";
 import Discover from "./components/Discover/Discover";
+import List from "./components/shopping-list/List";
 
 function App() {
 	const { recipes, loading, error } = useRecipes();
@@ -222,7 +223,7 @@ function App() {
 
 				<Route path="/favorites" element={<Favorites />} />
 
-				<Route path="/my-list" element={<h1>hello from my-list</h1>} />
+				<Route path="/my-list" element={<List />} />
 
 				<Route path="/recipe/:idMeal" element={<RecipeDetails />} />
 			</Routes>
