@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import logo from "../../assets/logo/logo-tastygo.svg";
-import "./Navbar.css";
+import "./NavBar.css";
 import type { NavBarProps } from "../../types/types";
 import { useRecipes } from "../../contexts/RecipesContext";
 
