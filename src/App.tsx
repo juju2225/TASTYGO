@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Route, Routes, Navigate, useNavigate } from "react-router";
 import RecipeCard from "./components/RecipeCard/RecipeCard";
 import countries from "./data/countries";
@@ -25,8 +25,43 @@ function App() {
 	const [selectedDishes, setSelectedDishes] = useState<string[]>([]);
 	const [selectedDesserts, setSelectedDesserts] = useState<string[]>([]);
 	const [selectedAllergens, setSelectedAllergens] = useState<string[]>([]);
+	const [visibleRows, setVisibleRows] = useState(6);
+	const [columnCount, setColumnCount] = useState(() => {
+		if (window.innerWidth <= 768) return 2;
+		if (window.innerWidth <= 1200) return 3;
+		if (window.innerWidth <= 1440) return 4;
+		return 5;
+	});
 
 	const way = useNavigate();
+
+	useEffect(() => {
+		function handleResize() {
+			if (window.innerWidth <= 768) {
+				setColumnCount(2);
+			} else if (window.innerWidth <= 1200) {
+				setColumnCount(3);
+			} else if (window.innerWidth <= 1440) {
+				setColumnCount(4);
+			} else {
+				setColumnCount(5);
+			}
+		}
+
+		window.addEventListener("resize", handleResize);
+
+		return () => window.removeEventListener("resize", handleResize);
+	}, []);
+
+	useEffect(() => {
+		setVisibleRows(6);
+	}, [
+		search,
+		selectedCountry,
+		selectedDishes,
+		selectedDesserts,
+		selectedAllergens,
+	]);
 
 	function inputValue(valInput: string) {
 		setSearch(valInput);
@@ -159,6 +194,8 @@ function App() {
 		);
 	});
 
+	const visibleRecipes = filteredRecipes.slice(0, visibleRows * columnCount);
+
 	return (
 		<>
 			<header>
@@ -199,21 +236,37 @@ function App() {
 							) : filteredRecipes.length === 0 ? (
 								<p className="no-recipes">No recipes available</p>
 							) : (
-								<div className="recipe-grid">
-									{filteredRecipes.map((recipe) => {
-										const flags = countries.find(
-											(country) => country.country === recipe.strCountry,
-										);
+								<>
+									<div className="recipe-grid">
+										{visibleRecipes.map((recipe) => {
+											const flags = countries.find(
+												(country) => country.country === recipe.strCountry,
+											);
 
-										return (
-											<RecipeCard
-												key={recipe.idMeal}
-												recipe={recipe}
-												flag={flags}
-											/>
-										);
-									})}
-								</div>
+											return (
+												<RecipeCard
+													key={recipe.idMeal}
+													recipe={recipe}
+													flag={flags}
+												/>
+											);
+										})}
+									</div>
+
+									{visibleRecipes.length < filteredRecipes.length && (
+										<div className="load-more-container">
+											<button
+												type="button"
+												className="load-more-button"
+												onClick={() =>
+													setVisibleRows((previous) => previous + 6)
+												}
+											>
+												View more recipes
+											</button>
+										</div>
+									)}
+								</>
 							)}
 						</main>
 					}
@@ -227,6 +280,7 @@ function App() {
 
 				<Route path="/recipe/:idMeal" element={<RecipeDetails />} />
 			</Routes>
+
 			<footer>
 				<Footer />
 			</footer>

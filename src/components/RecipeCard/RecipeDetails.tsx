@@ -75,13 +75,15 @@ function RecipeDetails() {
 	const ingredients: Ingredient[] = [];
 
 	for (let i = 1; i <= 20; i++) {
-		if (
-			idRecipe?.[`strIngredient${i}` as ValidRecipeItemKey] &&
-			idRecipe?.[`strMeasure${i}` as ValidRecipeItemKey]
-		) {
+		const ingredient =
+			idRecipe?.[`strIngredient${i}` as ValidRecipeItemKey]?.trim();
+
+		const measure = idRecipe?.[`strMeasure${i}` as ValidRecipeItemKey]?.trim();
+
+		if (ingredient) {
 			ingredients.push({
-				ingredient: idRecipe[`strIngredient${i}` as ValidRecipeItemKey],
-				measure: idRecipe[`strMeasure${i}` as ValidRecipeItemKey],
+				ingredient,
+				measure: measure ?? "",
 			});
 		}
 	}
@@ -93,6 +95,46 @@ function RecipeDetails() {
 
 		setServings(validServings);
 		setRecipeServings(idRecipe.idMeal, validServings);
+	};
+
+	const calculateMeasure = (measure: string) => {
+		const match = measure
+			.trim()
+			.match(/^(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)(.*)$/);
+
+		if (!match) {
+			return measure;
+		}
+
+		const [, rawQuantity, unit] = match;
+
+		let baseQuantity = 0;
+
+		if (rawQuantity.includes("/")) {
+			const parts = rawQuantity.split(" ");
+
+			if (parts.length === 2) {
+				const [whole, fraction] = parts;
+				const [numerator, denominator] = fraction.split("/");
+
+				baseQuantity = Number(whole) + Number(numerator) / Number(denominator);
+			} else {
+				const [numerator, denominator] = parts[0].split("/");
+
+				baseQuantity = Number(numerator) / Number(denominator);
+			}
+		} else {
+			baseQuantity = Number(rawQuantity.replace(",", "."));
+		}
+
+		if (!Number.isFinite(baseQuantity)) {
+			return measure;
+		}
+
+		const quantity = (baseQuantity / 4) * servings;
+		const formattedQuantity = Number(quantity.toFixed(2));
+
+		return `${formattedQuantity}${unit}`;
 	};
 
 	return (
@@ -172,22 +214,13 @@ function RecipeDetails() {
 						</div>
 
 						<ul className="ingredients-list">
-							{ingredients.map((ingredient) => {
-								let quantity: number | string =
-									(parseFloat(ingredient.measure) / 4) * servings;
-								let unit: string = ingredient.measure.match(/\\D+$/)?.[0] ?? "";
-
-								if (Number.isNaN(quantity)) {
-									quantity = ingredient.measure;
-									unit = "";
-								}
-
-								return (
-									<li key={ingredient.ingredient}>
-										{`${ingredient.ingredient} : ${quantity}${unit}`}
-									</li>
-								);
-							})}
+							{ingredients.map((ingredient) => (
+								<li key={ingredient.ingredient}>
+									{ingredient.measure
+										? `${ingredient.ingredient} : ${calculateMeasure(ingredient.measure)}`
+										: ingredient.ingredient}
+								</li>
+							))}
 						</ul>
 					</div>
 

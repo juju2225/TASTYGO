@@ -53,6 +53,46 @@ header {
 	box-sizing: border-box;
 }
 
+.load-more-container {
+	display: flex;
+	justify-content: center;
+	margin: 2.5rem auto 1rem;
+}
+
+.load-more-button {
+	padding: 0.8rem 1.5rem;
+	background-color: #b83d2b;
+	color: #ffeedd;
+	border: 1px solid #b83d2b;
+	border-radius: 8px;
+	font-family: inherit;
+	font-size: 1rem;
+	font-weight: 550;
+	cursor: pointer;
+	box-shadow: 0 4px 8px rgba(82, 50, 73, 0.3);
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease,
+		box-shadow 0.2s ease,
+		transform 0.2s ease;
+}
+
+.load-more-button:hover {
+	background-color: #523249;
+	border-color: #523249;
+	color: #ffeedd;
+	box-shadow: 0 6px 12px rgba(82, 50, 73, 0.4);
+	transform: translateY(-2px);
+}
+
+.load-more-button:focus-visible {
+	background-color: #523249;
+	border-color: #523249;
+	color: #ffeedd;
+	outline: 2px solid #523249;
+	outline-offset: 3px;
+}
+
 .no-recipes {
 	text-align: center;
 	margin: 4rem auto;
@@ -124,4 +164,23 @@ header {
 		padding: 0.7em;
 		gap: 11px;
 	}
+}
+
+html,
+body,
+#root {
+	min-height: 100%;
+	margin: 0;
+}
+
+body {
+	background-color: #ffeedd;
+	font-family: "Poppins", sans-serif;
+	color: #000;
+}
+
+#root {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
 }
