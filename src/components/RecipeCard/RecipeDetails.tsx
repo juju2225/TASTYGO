@@ -6,10 +6,6 @@ import countries from "../../data/countries";
 import { useRecipes } from "../../contexts/RecipesContext";
 import "./RecipeDetails.css";
 
-type RecipeItemKey = `strIngredient${number}` | `strMeasure${number}`;
-
-type ValidRecipeItemKey = Extract<RecipeItemKey, keyof Recipe>;
-
 function RecipeDetails() {
 	const { idMeal } = useParams();
 	const navigate = useNavigate();
@@ -75,15 +71,19 @@ function RecipeDetails() {
 	const ingredients: Ingredient[] = [];
 
 	for (let i = 1; i <= 20; i++) {
-		const ingredient =
-			idRecipe?.[`strIngredient${i}` as ValidRecipeItemKey]?.trim();
+		const ingredientValue = idRecipe?.[`strIngredient${i}` as keyof Recipe];
 
-		const measure = idRecipe?.[`strMeasure${i}` as ValidRecipeItemKey]?.trim();
+		const measureValue = idRecipe?.[`strMeasure${i}` as keyof Recipe];
+
+		const ingredient =
+			typeof ingredientValue === "string" ? ingredientValue.trim() : "";
+
+		const measure = typeof measureValue === "string" ? measureValue.trim() : "";
 
 		if (ingredient) {
 			ingredients.push({
 				ingredient,
-				measure: measure ?? "",
+				measure,
 			});
 		}
 	}

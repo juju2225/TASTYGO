@@ -5,11 +5,7 @@ import { useRecipes } from "../../contexts/RecipesContext";
 import "../shopping-list/ShoppingPopup.css";
 import "./RecipeCard.css";
 
-function RecipeCard({
-	recipe,
-	flag,
-	showShoppingListButton = false,
-}: RecipeCards) {
+function RecipeCard({ recipe, showShoppingListButton = false }: RecipeCards) {
 	const navigate = useNavigate();
 	const location = useLocation();
 

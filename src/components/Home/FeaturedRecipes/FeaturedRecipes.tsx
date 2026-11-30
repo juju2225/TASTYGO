@@ -1,4 +1,3 @@
-import { Link } from "react-router";
 import type { Recipe } from "../../../types/types";
 import RecipeCard from "../../RecipeCard/RecipeCard";
 import countries from "../../../data/countries";

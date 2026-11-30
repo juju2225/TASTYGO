@@ -31,7 +31,7 @@ function loadStringArray(key: string): string[] {
 function loadNumberRecord(key: string): Record<string, number> {
 	try {
 		const savedData = localStorage.getItem(key);
-		const parsed = savedData ? JSON.parse(savedData) : {};
+		const parsed: unknown = savedData ? JSON.parse(savedData) : {};
 
 		if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
 			return {};
@@ -39,12 +39,15 @@ function loadNumberRecord(key: string): Record<string, number> {
 
 		return Object.fromEntries(
 			Object.entries(parsed)
-				.filter(
-					([id, servings]) =>
+				.filter((entry): entry is [string, number] => {
+					const [id, servings] = entry;
+
+					return (
 						id.trim() !== "" &&
 						typeof servings === "number" &&
-						Number.isFinite(servings),
-				)
+						Number.isFinite(servings)
+					);
+				})
 				.map(([id, servings]) => [id, Math.max(2, Math.floor(servings))]),
 		);
 	} catch {
